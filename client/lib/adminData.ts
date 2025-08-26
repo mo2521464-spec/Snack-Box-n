@@ -342,6 +342,17 @@ const defaultAdminData: AdminData = {
         "Gift a Snack - the ultimate snack box for any occasion.",
         "Mouthwatering treats inside - Airheads, Cheez It, Famous Amos, and more!",
       ],
+      whatsIncluded: [
+        { icon: "Package", text: "Premium variety of snacks (52 ct)" },
+        { icon: "Gift", text: "Beautiful gift packaging" },
+        { icon: "CheckCircle", text: "Greeting card included" },
+        { icon: "Truck", text: "Fast shipping across the US" }
+      ],
+      shippingReturns: [
+        { icon: "CheckCircle", text: "Free shipping on orders over $35" },
+        { icon: "CheckCircle", text: "30-day satisfaction guarantee" },
+        { icon: "CheckCircle", text: "Secure packaging guarantee" }
+      ],
     },
     {
       id: 4,
