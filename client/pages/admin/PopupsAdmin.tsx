@@ -310,7 +310,10 @@ const PopupsAdmin = () => {
 
                   {/* Content */}
                   <div className="space-y-4">
-                    <h5 className="font-medium text-gray-900">Content</h5>
+                    <h5 className="font-medium text-gray-900 flex items-center gap-2">
+                      <Type className="w-4 h-4" />
+                      Content
+                    </h5>
                     
                     <FormGroup label="Content" description="Main message or offer description">
                       <Textarea
