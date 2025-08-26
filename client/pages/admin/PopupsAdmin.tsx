@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
-import { Eye, MessageCircle, ExternalLink, Package, Plus, Trash2 } from "lucide-react";
+import { Eye, MessageCircle, ExternalLink, Package, Plus, Trash2, Settings, Image, Type, Link, Zap } from "lucide-react";
 
 type PopupItem = AdminData["popups"][0];
 
