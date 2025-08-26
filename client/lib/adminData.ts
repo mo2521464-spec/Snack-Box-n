@@ -107,8 +107,8 @@ export interface AdminData {
     name: string;
     trigger: string;
     title: string;
-    description: string; // Main description
-    promotionalText: string; // Special promotional content
+    content: string; // Main popup content/description
+    aboutThisProduct?: string[]; // Bullet points for "About this product" section
     buttonText: string;
     buttonLink: string;
     image: string;
@@ -430,9 +430,14 @@ const defaultAdminData: AdminData = {
       name: "35 Count Snack Box Popup",
       trigger: "button-click",
       title: "Perfect Starter Pack!",
-      description:
-        "Our 35-count snack box is perfect for testing our premium variety. Great for small offices, dorm rooms, or personal treats.",
-      promotionalText: "Limited time offer with free shipping!",
+      content:
+        "Our 35-count snack box is perfect for testing our premium variety. Great for small offices, dorm rooms, or personal treats. Limited time offer with free shipping!",
+      aboutThisProduct: [
+        "35 premium snacks in individual packaging",
+        "Perfect for testing our variety",
+        "Great for small offices, dorm rooms, or personal treats",
+        "Free shipping included"
+      ],
       buttonText: "Order 35-Count Box",
       buttonLink:
         "https://www.walmart.com/ip/Gift-a-Snack-35-Count-Snacks-Box-with-Variety-Assortment-of-snack-packs-chips-variety-Crackers-Cookies-Candy/6277108895?classType=VARIANT",
@@ -446,9 +451,14 @@ const defaultAdminData: AdminData = {
       name: "42 Count Chip Variety Popup",
       trigger: "button-click",
       title: "Chip Lovers Paradise!",
-      description:
-        "42 individually wrapped chip varieties including Airheads, Cheez It, and Famous Amos. Perfect for chip enthusiasts and variety seekers.",
-      promotionalText: "Best value for families!",
+      content:
+        "42 individually wrapped chip varieties including Airheads, Cheez It, and Famous Amos. Perfect for chip enthusiasts and variety seekers. Best value for families!",
+      aboutThisProduct: [
+        "42 individually wrapped chip varieties",
+        "Includes Airheads, Cheez It, and Famous Amos",
+        "Perfect for chip enthusiasts and variety seekers",
+        "Best value for families"
+      ],
       buttonText: "Order 42-Count Box",
       buttonLink:
         "https://www.walmart.com/ip/Gift-a-Snack-Chip-Variety-Snack-Box-Snack-Pack-Variety-Box-42-Count/5298521902?classType=VARIANT&athbdg=L1600",
@@ -462,9 +472,14 @@ const defaultAdminData: AdminData = {
       name: "52 Count Variety Box Popup",
       trigger: "button-click",
       title: "Most Popular Choice!",
-      description:
-        "Our 52-count variety box offers the perfect balance of sweet and salty treats. Ideal for medium offices, families, or generous gift-giving.",
-      promotionalText: "Customer favorite!",
+      content:
+        "Our 52-count variety box offers the perfect balance of sweet and salty treats. Ideal for medium offices, families, or generous gift-giving. Customer favorite!",
+      aboutThisProduct: [
+        "52-count variety of sweet and salty treats",
+        "Perfect balance of flavors",
+        "Ideal for medium offices, families, or gift-giving",
+        "Customer favorite choice"
+      ],
       buttonText: "Order 52-Count Box",
       buttonLink:
         "https://www.walmart.com/ip/Gift-a-Snack-52-Count-Snack-Box-with-Variety-Snacks-Chips-Crackers-Cookies-Candy/5915077819?classType=VARIANT&athbdg=L1900",
@@ -478,10 +493,14 @@ const defaultAdminData: AdminData = {
       name: "105 Count Ultimate Box Popup",
       trigger: "button-click",
       title: "Ultimate Value Pack!",
-      description:
-        "The ultimate snack experience with 105 premium treats! Perfect for large offices, events, or serious snack lovers.",
-      promotionalText:
-        "America's favorite candies, chips, crackers, and bars included!",
+      content:
+        "The ultimate snack experience with 105 premium treats! Perfect for large offices, events, or serious snack lovers. America's favorite candies, chips, crackers, and bars included!",
+      aboutThisProduct: [
+        "105 premium treats included",
+        "America's favorite candies, chips, crackers, and bars",
+        "Perfect for large offices and events",
+        "Ultimate snack experience"
+      ],
       buttonText: "Order 105-Count Box",
       buttonLink:
         "https://www.walmart.com/ip/Ultimate-Snack-Box-Variety-Pack-105-Count-by-Gift-A-Snack/14496505954?classType=VARIANT",
@@ -495,9 +514,8 @@ const defaultAdminData: AdminData = {
       name: "Welcome Popup",
       trigger: "page-load",
       title: "Welcome to Gift A Snack!",
-      description:
-        "Get 10% off your first order when you sign up for our newsletter.",
-      promotionalText: "Limited time offer!",
+      content:
+        "Get 10% off your first order when you sign up for our newsletter. Limited time offer!",
       buttonText: "Get Discount",
       buttonLink: "mailto:info@giftasnack.com?subject=Newsletter Signup",
       image:
