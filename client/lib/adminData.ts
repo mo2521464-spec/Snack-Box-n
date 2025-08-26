@@ -374,6 +374,17 @@ const defaultAdminData: AdminData = {
         "Perfectly packaged in individual servings for on-the-go ease.",
         "Ideal gift for adults, teens, college students, or anyone who deserves a treat.",
       ],
+      whatsIncluded: [
+        { icon: "Package", text: "Premium variety of snacks (105 ct)" },
+        { icon: "Gift", text: "Beautiful gift packaging" },
+        { icon: "CheckCircle", text: "Greeting card included" },
+        { icon: "Truck", text: "Fast shipping across the US" }
+      ],
+      shippingReturns: [
+        { icon: "CheckCircle", text: "Free shipping on orders over $35" },
+        { icon: "CheckCircle", text: "30-day satisfaction guarantee" },
+        { icon: "CheckCircle", text: "Secure packaging guarantee" }
+      ],
     },
   ],
   testimonials: [
