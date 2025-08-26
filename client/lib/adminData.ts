@@ -270,6 +270,17 @@ const defaultAdminData: AdminData = {
         "Honesty is our main value - some snacks may be replaced for similar or more value.",
         "Gift a Snack - the ultimate snack box for any occasion.",
       ],
+      whatsIncluded: [
+        { icon: "Package", text: "Premium variety of snacks (35 ct)" },
+        { icon: "Gift", text: "Beautiful gift packaging" },
+        { icon: "CheckCircle", text: "Greeting card included" },
+        { icon: "Truck", text: "Fast shipping across the US" }
+      ],
+      shippingReturns: [
+        { icon: "CheckCircle", text: "Free shipping on orders over $35" },
+        { icon: "CheckCircle", text: "30-day satisfaction guarantee" },
+        { icon: "CheckCircle", text: "Secure packaging guarantee" }
+      ],
     },
     {
       id: 2,
