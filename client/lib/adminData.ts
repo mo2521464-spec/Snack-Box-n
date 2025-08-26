@@ -305,6 +305,17 @@ const defaultAdminData: AdminData = {
         "Some snacks may be replaced with similar or higher value items.",
         "Perfect as a care package or a convenient snack option.",
       ],
+      whatsIncluded: [
+        { icon: "Package", text: "Premium variety of snacks (42 ct)" },
+        { icon: "Gift", text: "Beautiful gift packaging" },
+        { icon: "CheckCircle", text: "Greeting card included" },
+        { icon: "Truck", text: "Fast shipping across the US" }
+      ],
+      shippingReturns: [
+        { icon: "CheckCircle", text: "Free shipping on orders over $35" },
+        { icon: "CheckCircle", text: "30-day satisfaction guarantee" },
+        { icon: "CheckCircle", text: "Secure packaging guarantee" }
+      ],
     },
     {
       id: 3,
