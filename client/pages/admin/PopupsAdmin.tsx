@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
-import { Eye, MessageCircle, ExternalLink, Package } from "lucide-react";
+import { Eye, MessageCircle, ExternalLink, Package, Plus, Trash2 } from "lucide-react";
 
 type PopupItem = AdminData["popups"][0];
 
@@ -101,6 +101,21 @@ const PopupsAdmin = () => {
             <p className="text-gray-600 mb-4 leading-relaxed">
               {popup.content}
             </p>
+          )}
+
+          {/* About This Product in Preview */}
+          {popup.aboutThisProduct && popup.aboutThisProduct.length > 0 && (
+            <div className="mb-4">
+              <h4 className="text-sm font-semibold text-gray-900 mb-2">About this product:</h4>
+              <ul className="space-y-1">
+                {popup.aboutThisProduct.map((point, index) => (
+                  <li key={index} className="flex items-start gap-2 text-sm text-gray-600">
+                    <span className="w-1.5 h-1.5 bg-green-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           
           {popup.buttonText && (
@@ -317,6 +332,71 @@ const PopupsAdmin = () => {
                       </div>
                     </FormGroup>
                   </div>
+
+                  {/* About This Product Section */}
+                  {popup.productId && (
+                    <div className="space-y-4">
+                      <h5 className="font-medium text-gray-900 flex items-center gap-2">
+                        <Package className="w-4 h-4" />
+                        About This Product
+                      </h5>
+
+                      <FormGroup
+                        label="Product Bullet Points"
+                        description="Key features and benefits for this product (used in product popups)"
+                      >
+                        <div className="space-y-3">
+                          {(popup.aboutThisProduct || []).map((point, index) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <Input
+                                value={point}
+                                onChange={(e) => {
+                                  const newPoints = [...(popup.aboutThisProduct || [])];
+                                  newPoints[index] = e.target.value;
+                                  onChange({ ...popup, aboutThisProduct: newPoints });
+                                }}
+                                placeholder={`Bullet point ${index + 1}`}
+                                className="flex-1"
+                              />
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  const newPoints = [...(popup.aboutThisProduct || [])];
+                                  newPoints.splice(index, 1);
+                                  onChange({ ...popup, aboutThisProduct: newPoints });
+                                }}
+                                className="text-red-600 hover:text-red-700"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          ))}
+
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              const newPoints = [...(popup.aboutThisProduct || []), ""];
+                              onChange({ ...popup, aboutThisProduct: newPoints });
+                            }}
+                            className="flex items-center gap-2"
+                          >
+                            <Plus className="w-4 h-4" />
+                            Add Bullet Point
+                          </Button>
+
+                          {(!popup.aboutThisProduct || popup.aboutThisProduct.length === 0) && (
+                            <p className="text-sm text-gray-500 italic">
+                              No bullet points added yet. Click "Add Bullet Point" to start.
+                            </p>
+                          )}
+                        </div>
+                      </FormGroup>
+                    </div>
+                  )}
                 </div>
 
                 {/* Image Upload */}
