@@ -1899,24 +1899,19 @@ export default function Index() {
                         Shipping & Returns
                       </h3>
                       <div className="grid grid-cols-1 gap-3">
-                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-xl">
-                          <CheckCircle className="w-5 h-5 text-blue-600" />
-                          <span className="text-base text-gray-700">
-                            Free shipping on orders over $35
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-xl">
-                          <CheckCircle className="w-5 h-5 text-blue-600" />
-                          <span className="text-base text-gray-700">
-                            30-day satisfaction guarantee
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-xl">
-                          <CheckCircle className="w-5 h-5 text-blue-600" />
-                          <span className="text-base text-gray-700">
-                            Secure packaging guarantee
-                          </span>
-                        </div>
+                        {selectedProduct.shippingReturns?.map((item, index) => {
+                          const IconComponent = item.icon === "CheckCircle" ? CheckCircle :
+                                               item.icon === "Package" ? Package :
+                                               item.icon === "Truck" ? Truck : CheckCircle;
+                          return (
+                            <div key={index} className="flex items-center gap-3 p-3 bg-blue-50 rounded-xl">
+                              <IconComponent className="w-5 h-5 text-blue-600" />
+                              <span className="text-base text-gray-700">
+                                {item.text}
+                              </span>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
