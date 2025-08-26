@@ -160,12 +160,72 @@ const ProductsAdmin = () => {
               <FormGroup label="Bullet Points">
                 <Textarea
                   value={product.bulletPoints.join('\n')}
-                  onChange={(e) => onChange({ 
-                    ...product, 
-                    bulletPoints: e.target.value.split('\n').filter(point => point.trim()) 
+                  onChange={(e) => onChange({
+                    ...product,
+                    bulletPoints: e.target.value.split('\n').filter(point => point.trim())
                   })}
                   placeholder="Enter each bullet point on a new line"
                   rows={6}
+                />
+              </FormGroup>
+
+              {/* What's Included Section */}
+              <FormGroup label="What's Included" description="Items shown in the 'What's included' section of the product modal">
+                <DynamicList
+                  title=""
+                  items={product.whatsIncluded || []}
+                  onItemsChange={(items) => onChange({ ...product, whatsIncluded: items })}
+                  createNewItem={() => ({ icon: "Package", text: "" })}
+                  addButtonText="Add Item"
+                  renderItem={(item, index, onItemChange) => (
+                    <div className="grid grid-cols-3 gap-3 items-center">
+                      <div>
+                        <label className="text-sm font-medium text-gray-700 mb-1 block">Icon</label>
+                        <IconSelector
+                          value={item.icon}
+                          onChange={(icon) => onItemChange({ ...item, icon })}
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <label className="text-sm font-medium text-gray-700 mb-1 block">Description</label>
+                        <Input
+                          value={item.text}
+                          onChange={(e) => onItemChange({ ...item, text: e.target.value })}
+                          placeholder="e.g., Premium variety of snacks"
+                        />
+                      </div>
+                    </div>
+                  )}
+                />
+              </FormGroup>
+
+              {/* Shipping & Returns Section */}
+              <FormGroup label="Shipping & Returns" description="Items shown in the 'Shipping & Returns' section of the product modal">
+                <DynamicList
+                  title=""
+                  items={product.shippingReturns || []}
+                  onItemsChange={(items) => onChange({ ...product, shippingReturns: items })}
+                  createNewItem={() => ({ icon: "CheckCircle", text: "" })}
+                  addButtonText="Add Item"
+                  renderItem={(item, index, onItemChange) => (
+                    <div className="grid grid-cols-3 gap-3 items-center">
+                      <div>
+                        <label className="text-sm font-medium text-gray-700 mb-1 block">Icon</label>
+                        <IconSelector
+                          value={item.icon}
+                          onChange={(icon) => onItemChange({ ...item, icon })}
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <label className="text-sm font-medium text-gray-700 mb-1 block">Description</label>
+                        <Input
+                          value={item.text}
+                          onChange={(e) => onItemChange({ ...item, text: e.target.value })}
+                          placeholder="e.g., Free shipping on orders over $35"
+                        />
+                      </div>
+                    </div>
+                  )}
                 />
               </FormGroup>
             </div>
