@@ -6,6 +6,7 @@ import {
   ImageUpload,
   DynamicList,
   RatingInput,
+  IconSelector,
 } from "@/components/admin/AdminComponents";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -52,6 +53,9 @@ const ProductsAdmin = () => {
     image: "",
     walmartLink: "",
     bulletPoints: [],
+    tags: [],
+    whatsIncluded: [],
+    shippingReturns: [],
   });
 
   return (
