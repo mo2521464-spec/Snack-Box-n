@@ -97,7 +97,6 @@ export default function Index() {
   const [showFloatingButton, setShowFloatingButton] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
-  const [activePopup, setActivePopup] = useState<any>(null);
 
   // Shared state for DOM protection across all TikTok initialization functions
   const domProtectionStateRef = useRef({
@@ -119,7 +118,7 @@ export default function Index() {
 
   // Control body overflow when modal is open
   useEffect(() => {
-    if (selectedProduct || activePopup) {
+    if (selectedProduct) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "unset";
@@ -129,7 +128,7 @@ export default function Index() {
     return () => {
       document.body.style.overflow = "unset";
     };
-  }, [selectedProduct, activePopup]);
+  }, [selectedProduct]);
 
   // Enhanced TikTok embed initialization with comprehensive error prevention
   useEffect(() => {
@@ -656,19 +655,9 @@ export default function Index() {
     setSelectedProduct(products[0]);
   };
 
-  // Get product-specific popup
-  const getProductPopup = (productId: number) => {
-    return popups?.find(popup => popup.productId === productId && popup.enabled);
-  };
-
-  // Handle product card click - show promotional popup first
+  // Handle product card click - open product modal
   const handleProductClick = (product: any) => {
-    const productPopup = getProductPopup(product.id);
-    if (productPopup) {
-      setActivePopup(productPopup);
-    } else {
-      setSelectedProduct(product);
-    }
+    setSelectedProduct(product);
   };
 
   // Swipe to close functionality
