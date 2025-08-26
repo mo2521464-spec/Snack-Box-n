@@ -53,6 +53,7 @@ const PopupsAdmin = () => {
     trigger: "button-click",
     title: "",
     content: "",
+    aboutThisProduct: [],
     buttonText: "",
     buttonLink: "",
     image: "",
