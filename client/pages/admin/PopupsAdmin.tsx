@@ -214,10 +214,13 @@ const PopupsAdmin = () => {
                 {/* Header with status */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <h4 className="text-lg font-semibold text-gray-900">
-                      {popup.name || `Popup ${index + 1}`}
-                    </h4>
-                    <Badge variant={popup.enabled ? "default" : "secondary"}>
+                    <div className="flex items-center gap-2">
+                      <div className={`w-3 h-3 rounded-full ${popup.enabled ? 'bg-green-500' : 'bg-gray-400'}`}></div>
+                      <h4 className="text-lg font-semibold text-gray-900">
+                        {popup.name || `Popup ${index + 1}`}
+                      </h4>
+                    </div>
+                    <Badge variant={popup.enabled ? "default" : "secondary"} className={popup.enabled ? "bg-green-100 text-green-800 border-green-200" : ""}>
                       {popup.enabled ? "Active" : "Disabled"}
                     </Badge>
                     {popup.productId && (
@@ -226,6 +229,10 @@ const PopupsAdmin = () => {
                         Product {popup.productId}
                       </Badge>
                     )}
+                    <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                      <Zap className="w-3 h-3 mr-1" />
+                      {popup.trigger}
+                    </Badge>
                   </div>
                   <div className="flex items-center gap-2">
                     <Button
@@ -250,7 +257,10 @@ const PopupsAdmin = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Basic Settings */}
                   <div className="space-y-4">
-                    <h5 className="font-medium text-gray-900">Basic Settings</h5>
+                    <h5 className="font-medium text-gray-900 flex items-center gap-2">
+                      <Settings className="w-4 h-4" />
+                      Basic Settings
+                    </h5>
                     
                     <FormGroup label="Popup Name" description="Internal name for this popup">
                       <Input
