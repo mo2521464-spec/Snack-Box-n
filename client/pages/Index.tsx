@@ -130,6 +130,19 @@ export default function Index() {
     };
   }, [selectedProduct]);
 
+  // Listen for product modal open events from admin panel
+  useEffect(() => {
+    const handleOpenProductModal = (event: CustomEvent) => {
+      setSelectedProduct(event.detail);
+    };
+
+    window.addEventListener('openProductModal', handleOpenProductModal as EventListener);
+
+    return () => {
+      window.removeEventListener('openProductModal', handleOpenProductModal as EventListener);
+    };
+  }, []);
+
   // Enhanced TikTok embed initialization with comprehensive error prevention
   useEffect(() => {
     let retryCount = 0;
