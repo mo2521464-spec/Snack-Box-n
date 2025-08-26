@@ -274,12 +274,12 @@ const defaultAdminData: AdminData = {
         { icon: "Package", text: "Premium variety of snacks (35 ct)" },
         { icon: "Gift", text: "Beautiful gift packaging" },
         { icon: "CheckCircle", text: "Greeting card included" },
-        { icon: "Truck", text: "Fast shipping across the US" }
+        { icon: "Truck", text: "Fast shipping across the US" },
       ],
       shippingReturns: [
         { icon: "CheckCircle", text: "Free shipping on orders over $35" },
         { icon: "CheckCircle", text: "30-day satisfaction guarantee" },
-        { icon: "CheckCircle", text: "Secure packaging guarantee" }
+        { icon: "CheckCircle", text: "Secure packaging guarantee" },
       ],
     },
     {
@@ -309,12 +309,12 @@ const defaultAdminData: AdminData = {
         { icon: "Package", text: "Premium variety of snacks (42 ct)" },
         { icon: "Gift", text: "Beautiful gift packaging" },
         { icon: "CheckCircle", text: "Greeting card included" },
-        { icon: "Truck", text: "Fast shipping across the US" }
+        { icon: "Truck", text: "Fast shipping across the US" },
       ],
       shippingReturns: [
         { icon: "CheckCircle", text: "Free shipping on orders over $35" },
         { icon: "CheckCircle", text: "30-day satisfaction guarantee" },
-        { icon: "CheckCircle", text: "Secure packaging guarantee" }
+        { icon: "CheckCircle", text: "Secure packaging guarantee" },
       ],
     },
     {
@@ -346,12 +346,12 @@ const defaultAdminData: AdminData = {
         { icon: "Package", text: "Premium variety of snacks (52 ct)" },
         { icon: "Gift", text: "Beautiful gift packaging" },
         { icon: "CheckCircle", text: "Greeting card included" },
-        { icon: "Truck", text: "Fast shipping across the US" }
+        { icon: "Truck", text: "Fast shipping across the US" },
       ],
       shippingReturns: [
         { icon: "CheckCircle", text: "Free shipping on orders over $35" },
         { icon: "CheckCircle", text: "30-day satisfaction guarantee" },
-        { icon: "CheckCircle", text: "Secure packaging guarantee" }
+        { icon: "CheckCircle", text: "Secure packaging guarantee" },
       ],
     },
     {
@@ -378,12 +378,12 @@ const defaultAdminData: AdminData = {
         { icon: "Package", text: "Premium variety of snacks (105 ct)" },
         { icon: "Gift", text: "Beautiful gift packaging" },
         { icon: "CheckCircle", text: "Greeting card included" },
-        { icon: "Truck", text: "Fast shipping across the US" }
+        { icon: "Truck", text: "Fast shipping across the US" },
       ],
       shippingReturns: [
         { icon: "CheckCircle", text: "Free shipping on orders over $35" },
         { icon: "CheckCircle", text: "30-day satisfaction guarantee" },
-        { icon: "CheckCircle", text: "Secure packaging guarantee" }
+        { icon: "CheckCircle", text: "Secure packaging guarantee" },
       ],
     },
   ],
@@ -488,7 +488,7 @@ const defaultAdminData: AdminData = {
         "35 premium snacks in individual packaging",
         "Perfect for testing our variety",
         "Great for small offices, dorm rooms, or personal treats",
-        "Free shipping included"
+        "Free shipping included",
       ],
       buttonText: "Order 35-Count Box",
       buttonLink:
@@ -509,7 +509,7 @@ const defaultAdminData: AdminData = {
         "42 individually wrapped chip varieties",
         "Includes Airheads, Cheez It, and Famous Amos",
         "Perfect for chip enthusiasts and variety seekers",
-        "Best value for families"
+        "Best value for families",
       ],
       buttonText: "Order 42-Count Box",
       buttonLink:
@@ -530,7 +530,7 @@ const defaultAdminData: AdminData = {
         "52-count variety of sweet and salty treats",
         "Perfect balance of flavors",
         "Ideal for medium offices, families, or gift-giving",
-        "Customer favorite choice"
+        "Customer favorite choice",
       ],
       buttonText: "Order 52-Count Box",
       buttonLink:
@@ -551,7 +551,7 @@ const defaultAdminData: AdminData = {
         "105 premium treats included",
         "America's favorite candies, chips, crackers, and bars",
         "Perfect for large offices and events",
-        "Ultimate snack experience"
+        "Ultimate snack experience",
       ],
       buttonText: "Order 105-Count Box",
       buttonLink:

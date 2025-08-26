@@ -61,7 +61,9 @@ const ProductsAdmin = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Products Management</h1>
+        <h1 className="text-3xl font-bold text-gray-900">
+          Products Management
+        </h1>
         <p className="text-gray-600 mt-2">
           Manage product information, images, and descriptions
         </p>
@@ -87,7 +89,9 @@ const ProductsAdmin = () => {
                   <FormGroup label="Product Name">
                     <Textarea
                       value={product.name}
-                      onChange={(e) => onChange({ ...product, name: e.target.value })}
+                      onChange={(e) =>
+                        onChange({ ...product, name: e.target.value })
+                      }
                       placeholder="Full product name"
                       rows={2}
                     />
@@ -95,24 +99,30 @@ const ProductsAdmin = () => {
                   <FormGroup label="Short Name">
                     <Input
                       value={product.shortName}
-                      onChange={(e) => onChange({ ...product, shortName: e.target.value })}
+                      onChange={(e) =>
+                        onChange({ ...product, shortName: e.target.value })
+                      }
                       placeholder="Shortened name for cards"
                     />
                   </FormGroup>
                   <FormGroup label="Size">
                     <Input
                       value={product.size}
-                      onChange={(e) => onChange({ ...product, size: e.target.value })}
+                      onChange={(e) =>
+                        onChange({ ...product, size: e.target.value })
+                      }
                       placeholder="e.g., 35 ct"
                     />
                   </FormGroup>
                 </div>
-                
+
                 <div className="space-y-4">
                   <FormGroup label="Price">
                     <Input
                       value={product.price}
-                      onChange={(e) => onChange({ ...product, price: e.target.value })}
+                      onChange={(e) =>
+                        onChange({ ...product, price: e.target.value })
+                      }
                       placeholder="$22.97"
                     />
                   </FormGroup>
@@ -126,7 +136,12 @@ const ProductsAdmin = () => {
                     <Input
                       type="number"
                       value={product.reviewCount}
-                      onChange={(e) => onChange({ ...product, reviewCount: parseInt(e.target.value) || 0 })}
+                      onChange={(e) =>
+                        onChange({
+                          ...product,
+                          reviewCount: parseInt(e.target.value) || 0,
+                        })
+                      }
                       placeholder="286"
                     />
                   </FormGroup>
@@ -136,7 +151,9 @@ const ProductsAdmin = () => {
               <FormGroup label="Description">
                 <Textarea
                   value={product.description}
-                  onChange={(e) => onChange({ ...product, description: e.target.value })}
+                  onChange={(e) =>
+                    onChange({ ...product, description: e.target.value })
+                  }
                   placeholder="Product description"
                   rows={3}
                 />
@@ -145,7 +162,9 @@ const ProductsAdmin = () => {
               <FormGroup label="Walmart Link">
                 <Input
                   value={product.walmartLink}
-                  onChange={(e) => onChange({ ...product, walmartLink: e.target.value })}
+                  onChange={(e) =>
+                    onChange({ ...product, walmartLink: e.target.value })
+                  }
                   placeholder="https://www.walmart.com/ip/..."
                 />
               </FormGroup>
@@ -159,38 +178,53 @@ const ProductsAdmin = () => {
 
               <FormGroup label="Bullet Points">
                 <Textarea
-                  value={product.bulletPoints.join('\n')}
-                  onChange={(e) => onChange({
-                    ...product,
-                    bulletPoints: e.target.value.split('\n').filter(point => point.trim())
-                  })}
+                  value={product.bulletPoints.join("\n")}
+                  onChange={(e) =>
+                    onChange({
+                      ...product,
+                      bulletPoints: e.target.value
+                        .split("\n")
+                        .filter((point) => point.trim()),
+                    })
+                  }
                   placeholder="Enter each bullet point on a new line"
                   rows={6}
                 />
               </FormGroup>
 
               {/* What's Included Section */}
-              <FormGroup label="What's Included" description="Items shown in the 'What's included' section of the product modal">
+              <FormGroup
+                label="What's Included"
+                description="Items shown in the 'What's included' section of the product modal"
+              >
                 <DynamicList
                   title=""
                   items={product.whatsIncluded || []}
-                  onItemsChange={(items) => onChange({ ...product, whatsIncluded: items })}
+                  onItemsChange={(items) =>
+                    onChange({ ...product, whatsIncluded: items })
+                  }
                   createNewItem={() => ({ icon: "Package", text: "" })}
                   addButtonText="Add Item"
                   renderItem={(item, index, onItemChange) => (
                     <div className="grid grid-cols-3 gap-3 items-center">
                       <div>
-                        <label className="text-sm font-medium text-gray-700 mb-1 block">Icon</label>
+                        <label className="text-sm font-medium text-gray-700 mb-1 block">
+                          Icon
+                        </label>
                         <IconSelector
                           value={item.icon}
                           onChange={(icon) => onItemChange({ ...item, icon })}
                         />
                       </div>
                       <div className="col-span-2">
-                        <label className="text-sm font-medium text-gray-700 mb-1 block">Description</label>
+                        <label className="text-sm font-medium text-gray-700 mb-1 block">
+                          Description
+                        </label>
                         <Input
                           value={item.text}
-                          onChange={(e) => onItemChange({ ...item, text: e.target.value })}
+                          onChange={(e) =>
+                            onItemChange({ ...item, text: e.target.value })
+                          }
                           placeholder="e.g., Premium variety of snacks"
                         />
                       </div>
@@ -200,27 +234,38 @@ const ProductsAdmin = () => {
               </FormGroup>
 
               {/* Shipping & Returns Section */}
-              <FormGroup label="Shipping & Returns" description="Items shown in the 'Shipping & Returns' section of the product modal">
+              <FormGroup
+                label="Shipping & Returns"
+                description="Items shown in the 'Shipping & Returns' section of the product modal"
+              >
                 <DynamicList
                   title=""
                   items={product.shippingReturns || []}
-                  onItemsChange={(items) => onChange({ ...product, shippingReturns: items })}
+                  onItemsChange={(items) =>
+                    onChange({ ...product, shippingReturns: items })
+                  }
                   createNewItem={() => ({ icon: "CheckCircle", text: "" })}
                   addButtonText="Add Item"
                   renderItem={(item, index, onItemChange) => (
                     <div className="grid grid-cols-3 gap-3 items-center">
                       <div>
-                        <label className="text-sm font-medium text-gray-700 mb-1 block">Icon</label>
+                        <label className="text-sm font-medium text-gray-700 mb-1 block">
+                          Icon
+                        </label>
                         <IconSelector
                           value={item.icon}
                           onChange={(icon) => onItemChange({ ...item, icon })}
                         />
                       </div>
                       <div className="col-span-2">
-                        <label className="text-sm font-medium text-gray-700 mb-1 block">Description</label>
+                        <label className="text-sm font-medium text-gray-700 mb-1 block">
+                          Description
+                        </label>
                         <Input
                           value={item.text}
-                          onChange={(e) => onItemChange({ ...item, text: e.target.value })}
+                          onChange={(e) =>
+                            onItemChange({ ...item, text: e.target.value })
+                          }
                           placeholder="e.g., Free shipping on orders over $35"
                         />
                       </div>
