@@ -1876,30 +1876,20 @@ export default function Index() {
                         What's included
                       </h3>
                       <div className="grid grid-cols-1 gap-4">
-                        <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                          <Package className="w-5 h-5 text-green-600" />
-                          <span className="text-base text-gray-700">
-                            Premium variety of snacks ({selectedProduct.size})
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                          <Gift className="w-5 h-5 text-green-600" />
-                          <span className="text-base text-gray-700">
-                            Beautiful gift packaging
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                          <CheckCircle className="w-5 h-5 text-green-600" />
-                          <span className="text-base text-gray-700">
-                            Greeting card included
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                          <Truck className="w-5 h-5 text-green-600" />
-                          <span className="text-base text-gray-700">
-                            Fast shipping across the US
-                          </span>
-                        </div>
+                        {selectedProduct.whatsIncluded?.map((item, index) => {
+                          const IconComponent = item.icon === "Package" ? Package :
+                                               item.icon === "Gift" ? Gift :
+                                               item.icon === "CheckCircle" ? CheckCircle :
+                                               item.icon === "Truck" ? Truck : Package;
+                          return (
+                            <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                              <IconComponent className="w-5 h-5 text-green-600" />
+                              <span className="text-base text-gray-700">
+                                {item.text}
+                              </span>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
 
