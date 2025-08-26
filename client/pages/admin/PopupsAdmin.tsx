@@ -413,20 +413,29 @@ const PopupsAdmin = () => {
                 </div>
 
                 {/* Image Upload */}
-                <ImageUpload
-                  label="Popup Image"
-                  description="Optional image to display in the popup (recommended: 400x200px)"
-                  value={popup.image}
-                  onChange={(url) => onChange({ ...popup, image: url })}
-                />
+                <div className="space-y-4">
+                  <h5 className="font-medium text-gray-900 flex items-center gap-2">
+                    <Image className="w-4 h-4" />
+                    Visual Elements
+                  </h5>
+                  <ImageUpload
+                    label="Popup Image"
+                    description="Optional image to display in the popup (recommended: 400x200px)"
+                    value={popup.image}
+                    onChange={(url) => onChange({ ...popup, image: url })}
+                  />
+                </div>
 
                 {/* Test Link */}
                 {popup.buttonLink && (
-                  <div className="p-4 bg-gray-50 rounded-lg">
+                  <div className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-gray-700">
-                        Test Button Link:
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <Link className="w-4 h-4 text-blue-600" />
+                        <span className="text-sm font-medium text-blue-800">
+                          Test Button Link:
+                        </span>
+                      </div>
                       <Button
                         variant="outline"
                         size="sm"
@@ -437,7 +446,7 @@ const PopupsAdmin = () => {
                             window.open(popup.buttonLink, '_blank');
                           }
                         }}
-                        className="flex items-center gap-2"
+                        className="flex items-center gap-2 border-blue-300 text-blue-700 hover:bg-blue-100"
                       >
                         <ExternalLink className="w-4 h-4" />
                         Test Link
