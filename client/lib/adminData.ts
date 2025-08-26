@@ -66,6 +66,14 @@ export interface AdminData {
     walmartLink: string;
     bulletPoints: string[];
     tags: string[]; // For badges like "Popular", "Best Value", etc.
+    whatsIncluded: Array<{
+      icon: string;
+      text: string;
+    }>;
+    shippingReturns: Array<{
+      icon: string;
+      text: string;
+    }>;
   }>;
   testimonials: Array<{
     text: string;
