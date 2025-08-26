@@ -239,11 +239,27 @@ const PopupsAdmin = () => {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setPreviewPopup(popup)}
+                      onClick={() => {
+                        if (popup.productId) {
+                          // Find the associated product and open it in product modal
+                          const associatedProduct = products.find(p => p.id === popup.productId);
+                          if (associatedProduct) {
+                            // Open product modal by creating a temporary event to trigger selectedProduct
+                            window.dispatchEvent(new CustomEvent('openProductModal', {
+                              detail: associatedProduct
+                            }));
+                          } else {
+                            alert('Associated product not found');
+                          }
+                        } else {
+                          // For general popups, show popup preview
+                          setPreviewPopup(popup);
+                        }
+                      }}
                       className="flex items-center gap-2"
                     >
                       <Eye className="w-4 h-4" />
-                      Preview
+                      {popup.productId ? 'Preview Product' : 'Preview Popup'}
                     </Button>
                     <div className="flex items-center gap-2">
                       <span className="text-sm text-gray-600">Enabled</span>
