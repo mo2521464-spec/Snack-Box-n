@@ -1708,6 +1708,27 @@ export default function Index() {
                   </p>
                 )}
 
+                {/* About This Product Section */}
+                {activePopup.aboutThisProduct && activePopup.aboutThisProduct.length > 0 && (
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">
+                      About this product
+                    </h3>
+                    <ul className="space-y-3 text-left max-w-md mx-auto">
+                      {activePopup.aboutThisProduct.map((point, index) => (
+                        <li key={index} className="flex items-start gap-3">
+                          <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                          </div>
+                          <span className="text-base text-gray-700 leading-relaxed">
+                            {point}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
                 {/* Action Buttons */}
                 <div className="space-y-3">
                   {/* Primary CTA Button */}
@@ -1935,7 +1956,7 @@ export default function Index() {
                         </span>
                         <div className="flex items-center gap-2">
                           <span className="text-base sm:text-lg">🍪</span>
-                          <span className="text-base sm:text-lg">🍫</span>
+                          <span className="text-base sm:text-lg">����</span>
                           <span className="text-base sm:text-lg">🥨</span>
                           <span className="text-sm sm:text-base text-gray-600 ml-2 font-medium">
                             {selectedProduct.size}
